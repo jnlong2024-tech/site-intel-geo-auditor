@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "site-intel-geo-auditor",
+  "title": "Website AI-Readiness (GEO), Tech Stack & Contact Extractor",
+  "description": "Audit any website for AI/LLM readiness (llms.txt, robots.txt AI bots, JSON-LD), detect tech stack, and extract public business contacts & clean Markdown. Ultra-fast, zero-browser, MCP-ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

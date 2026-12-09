@@ -1,0 +1,63 @@
+{
+  "title": "Website AI-Readiness & Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Website URLs",
+      "type": "array",
+      "description": "List of public website URLs to audit (e.g., https://example.com).",
+      "editor": "stringList",
+      "prefill": [
+        "https://apify.com",
+        "https://openai.com"
+      ],
+      "minItems": 1
+    },
+    "checkAiFiles": {
+      "title": "Check AI & SEO Files (llms.txt, robots.txt, sitemap.xml)",
+      "type": "boolean",
+      "description": "Fetches /llms.txt, /llms-full.txt, /robots.txt, and /sitemap.xml to compute an AI-Readiness (GEO) score.",
+      "default": true
+    },
+    "extractContacts": {
+      "title": "Extract Public Contacts & Social Links",
+      "type": "boolean",
+      "description": "Extracts publicly visible email addresses, phone numbers, and social profile URLs from the landing page.",
+      "default": true
+    },
+    "includeMarkdownPreview": {
+      "title": "Include Clean Markdown Preview",
+      "type": "boolean",
+      "description": "Returns a clean, LLM-ready Markdown excerpt of the page body.",
+      "default": true
+    },
+    "maxMarkdownChars": {
+      "title": "Max Markdown Characters",
+      "type": "integer",
+      "description": "Maximum number of characters for the clean Markdown preview.",
+      "default": 2000,
+      "minimum": 200,
+      "maximum": 20000
+    },
+    "timeoutSeconds": {
+      "title": "Request Timeout (Seconds)",
+      "type": "integer",
+      "description": "HTTP timeout per request in seconds.",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 60
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Websites",
+      "type": "integer",
+      "description": "Number of websites to audit in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}
